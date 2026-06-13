@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemPearl Wallet</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="logo-section">
+            <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" class="logo">
+            <div>
+                <h2>GemPearl</h2>
+                <p>Simplifying Compliance</p>
+            </div>
+        </div>
+
+        <div class="top-right">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <div class="user-box">
+                <i class="fa-solid fa-user"></i>
+                <span>Welcome, User</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-gauge"></i>
+                    Dashboard
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-user"></i>
+                    Profile
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-briefcase"></i>
+                    My Services
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-file"></i>
+                    My Documents
+                </li>
+
+                <li class="active">
+                    <i class="fa-solid fa-wallet"></i>
+                    Wallet
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-user-group"></i>
+                    Refer & Earn
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-handshake"></i>
+                    Partner Program
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-percent"></i>
+                    Commission
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-headset"></i>
+                    Support
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <h1>My Wallet</h1>
+            <p class="sub">
+                Manage your wallet balance and transactions
+            </p>
+
+            <div class="top-wallet-grid">
+
+                <!-- BALANCE CARD -->
+
+                <div class="balance-card">
+
+                    <div>
+
+                        <p>Current Balance</p>
+
+                        <h2>
+                            ₹ <span id="balance">2450</span>
+                        </h2>
+
+                    </div>
+
+                    <i class="fa-solid fa-wallet wallet-icon"></i>
+
+                </div>
+
+
+                <!-- ADD MONEY -->
+
+                <div class="add-money-card">
+
+                    <h3>Add Money to Wallet</h3>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount">
+
+                    <div class="quick-buttons">
+
+                        <button onclick="quickAdd(500)">
+                            + ₹500
+                        </button>
+
+                        <button onclick="quickAdd(1000)">
+                            + ₹1000
+                        </button>
+
+                        <button onclick="quickAdd(2000)">
+                            + ₹2000
+                        </button>
+
+                        <button onclick="quickAdd(5000)">
+                            + ₹5000
+                        </button>
+
+                    </div>
+
+                    <button
+                        class="add-btn"
+                        onclick="addMoney()">
+
+                        Add Money
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="icon green">
+                        ↓
+                    </div>
+
+                    <div>
+
+                        <p>Total Added</p>
+
+                        <h3 id="totalAdded">
+                            ₹ 5000
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon red">
+                        ↑
+                    </div>
+
+                    <div>
+
+                        <p>Total Used</p>
+
+                        <h3 id="totalUsed">
+                            ₹ 2550
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon purple">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <p>Total Transactions</p>
+
+                        <h3 id="transactionCount">
+                            0
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="icon orange">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <p>Last Transaction</p>
+
+                        <h3 id="lastTransaction">
+                            Today
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-section">
+
+                <h2>
+                    Transaction History
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Description</th>
+
+                        <th>Type</th>
+
+                        <th>Amount</th>
+
+                        <th>Balance</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
